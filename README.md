@@ -55,6 +55,7 @@ Each companion includes 5 animated `256×256` WebP loops (`idle`, `happy`, `wave
 
 ### 4. Knowledge, Memory & On-Device ML
 - **Parallel Knowledge Matrix** (`education/` + `brain/`): Fetches multi-source visual explanations in parallel.
+- **Market Pulse:** Live headlines from CoinDesk, Cointelegraph, and BBC Business, plus Bitcoin and Ethereum ETF flow tables from Farside Investors. Headlines open at their publisher; positive and negative flow values indicate reported inflows and outflows.
 - **SQLite WAL Memory (`JarvisBrainMemoryDb.kt`):** WAL journaling + `PRAGMA busy_timeout = 3000`, regex boundary hardening (`(?<![A-Za-z0-9])` + `[_\s-]*`) so secrets like `my_otp` and `api_key` cannot be persisted.
 - **On-device ML Kit & LiteRT-LM:** Offline Latin + Devanagari OCR, subject segmentation, and optional on-device LLM support (`com.google.ai.edge.litertlm:litertlm-android:0.19.0`).
 
