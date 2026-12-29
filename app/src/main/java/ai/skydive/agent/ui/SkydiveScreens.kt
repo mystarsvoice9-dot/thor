@@ -193,6 +193,7 @@ import java.util.Locale
 enum class HomeTab {
     VOICE,
     CHAT,
+    MARKETS,
     MACROS
 }
 
@@ -1892,7 +1893,8 @@ fun ConnectedHomeScreen(
                 ) {
                     listOf(
                         HomeTab.VOICE to "Assistant",
-                        HomeTab.CHAT to "Chat"
+                        HomeTab.CHAT to "Chat",
+                        HomeTab.MARKETS to "Markets"
                     ).forEach { (tab, label) ->
                         val selected = activeTab == tab
                         val tabBg by animateColorAsState(
@@ -1919,7 +1921,7 @@ fun ConnectedHomeScreen(
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                 color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp)
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
                             )
                         }
                     }
@@ -2057,6 +2059,8 @@ fun ConnectedHomeScreen(
                         }
                     }
                 )
+
+                HomeTab.MARKETS -> MarketPulseScreen(Modifier.fillMaxSize())
 
                 HomeTab.MACROS -> MacroStudioPanel(
                     macros = macros,
